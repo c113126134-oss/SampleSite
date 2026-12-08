@@ -1,0 +1,640 @@
+html {
+  height: 100%;
+  background: 50% 50% no-repeat
+    url('data:image/svg+xml,<svg viewBox="-20 -5 60 40" width="140" xmlns="http://www.w3.org/2000/svg" opacity="0.2"><path d="M1 8l11-7 11 7v8l-11 7-11-7zm0 0l11 8 11-8m0 8L12 8 1 16M12 1v7m0 8v7" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"/><text x="-12" y="32" font-size="5" font-family="monospace" fill="currentColor">Built on CodePen</text></svg>');
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+  background: #ffffff;
+}
+
+.mp-site {
+  --bg: #ffffff;
+  --surface: #f6f8fb;
+  --blue: #2563eb;
+  --blue-deep: #1d4ed8;
+  --blue-soft: #eef4ff;
+  --blue-wash: #e8f0fe;
+  --ink: #111827;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --r-lg: 20px;
+  --r-md: 14px;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.mp-site *,
+.mp-site *::before,
+.mp-site *::after {
+  box-sizing: border-box;
+}
+
+/* 滿版自適應容器：手機、平板、電腦皆貼齊視窗，不留白邊 */
+.mp-wrap {
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+  padding-left: clamp(14px, 3.2vw, 48px);
+  padding-right: clamp(14px, 3.2vw, 48px);
+}
+
+.mp-ratio-16x9 {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000000;
+}
+
+.mp-ratio-16x9 iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* 1. Hero 主視覺區 */
+.mp-hero-section {
+  padding-top: clamp(14px, 2vw, 28px);
+  padding-bottom: 12px;
+}
+
+.mp-hero-card {
+  display: grid;
+  grid-template-columns: 0.9fr 1.25fr;
+  align-items: center;
+  gap: clamp(14px, 2.5vw, 36px);
+  background: var(--surface);
+  border-radius: var(--r-lg);
+  padding: clamp(16px, 2.8vw, 40px);
+}
+
+.mp-hero-kicker {
+  display: block;
+  font-size: clamp(10px, 1vw, 13px);
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.mp-hero-title {
+  margin: 0 0 12px;
+  font-size: clamp(22px, 3.4vw, 48px);
+  font-weight: 900;
+  line-height: 1.18;
+  color: var(--ink);
+}
+
+.mp-hero-desc {
+  margin: 0 0 20px;
+  font-size: clamp(11px, 1.15vw, 15px);
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.mp-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mp-btn-english {
+  text-decoration: none;
+  background: var(--blue-deep);
+  color: #ffffff;
+  font-size: clamp(11px, 1vw, 13px);
+  font-weight: 700;
+  padding: 8px 20px;
+  border-radius: 999px;
+}
+
+.mp-circle-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: var(--blue);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.mp-hero-media {
+  border-radius: var(--r-md);
+  overflow: hidden;
+  box-shadow: 0 12px 26px rgba(17, 24, 39, 0.08);
+}
+
+.mp-hero-subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 4px;
+  flex-wrap: wrap;
+}
+
+.mp-know-more {
+  text-decoration: none;
+  color: var(--ink);
+  font-size: clamp(12px, 1.1vw, 14px);
+  font-weight: 800;
+}
+
+.mp-awesome-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mp-mini-thumbs {
+  display: flex;
+}
+
+.mp-mini-thumbs span {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: 2px solid #ffffff;
+  margin-left: -8px;
+}
+
+.mp-mini-thumbs span:first-child {
+  margin-left: 0;
+}
+
+.mp-awesome-text strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.mp-awesome-text span {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* 橫列導覽列 */
+.mp-brand-nav {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: #ffffff;
+  border: 1px solid #eef0f4;
+  border-radius: 999px;
+  padding: 12px clamp(16px, 2.2vw, 28px);
+  box-shadow: 0 8px 24px rgba(17, 24, 39, 0.04);
+  flex-wrap: wrap;
+}
+
+.mp-follow-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.mp-follow-group i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d1d5db;
+}
+
+.mp-follow-group i.is-active {
+  background: var(--blue);
+}
+
+.mp-nav-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2vw, 28px);
+  flex-wrap: wrap;
+}
+
+.mp-nav-items a {
+  text-decoration: none;
+  color: #4b5563;
+  font-size: clamp(11px, 1.1vw, 14px);
+  font-weight: 700;
+}
+
+.mp-nav-items a:hover {
+  color: var(--blue);
+}
+
+/* 區塊間距與標題 */
+.mp-sec {
+  padding-top: clamp(26px, 4vw, 54px);
+  padding-bottom: clamp(26px, 4vw, 54px);
+}
+
+.mp-sec-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.mp-h2 {
+  margin: 0;
+  font-size: clamp(17px, 2.2vw, 30px);
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.mp-sub {
+  margin: 4px 0 0;
+  font-size: clamp(11px, 1vw, 13px);
+  color: var(--muted);
+}
+
+.mp-arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.mp-arrow-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mp-arrow-btn.is-active {
+  background: var(--ink);
+  color: #ffffff;
+  border-color: var(--ink);
+}
+
+/* 第一組三卡：橫式圖文卡 */
+.mp-t1-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.8vw, 26px);
+}
+
+.mp-t1-card {
+  background: #ffffff;
+  border: 1px solid #eef0f4;
+  border-radius: var(--r-md);
+  padding: clamp(8px, 1vw, 14px);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.mp-t1-card.is-t1-active {
+  border-color: var(--blue);
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.14);
+  transform: translateY(-3px);
+}
+
+.mp-t1-img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  margin-bottom: 10px;
+}
+
+.mp-t1-foot {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 4px 4px;
+}
+
+.mp-t1-title {
+  margin: 0 0 4px;
+  font-size: clamp(12px, 1.2vw, 16px);
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.mp-t1-sub {
+  font-size: clamp(10px, 0.95vw, 12px);
+  color: var(--muted);
+}
+
+.mp-t1-tag {
+  background: var(--blue);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* 第二組三卡：中央凸顯藍色主卡＋左右側邊卡 */
+.mp-t3-triad {
+  display: grid;
+  grid-template-columns: 0.95fr 1.25fr 0.95fr;
+  gap: clamp(10px, 1.8vw, 24px);
+  align-items: center;
+}
+
+.mp-t3-side {
+  background: var(--surface);
+  border-radius: var(--r-lg);
+  padding: clamp(12px, 2vw, 28px);
+  text-align: left;
+  min-height: clamp(150px, 20vw, 260px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.mp-t3-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--blue);
+  display: inline-block;
+}
+
+.mp-t3-code {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  display: block;
+}
+
+.mp-t3-side-title {
+  margin: 4px 0 0;
+  font-size: clamp(11px, 1.25vw, 17px);
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.mp-t3-center {
+  background: linear-gradient(155deg, var(--blue), var(--blue-deep));
+  color: #ffffff;
+  border-radius: var(--r-lg);
+  padding: clamp(12px, 2vw, 26px);
+  text-align: left;
+  box-shadow: 0 18px 34px rgba(37, 99, 235, 0.24);
+  cursor: pointer;
+}
+
+.mp-t3-center-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  margin-bottom: 14px;
+}
+
+.mp-t3-center-code {
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+.mp-t3-center-title {
+  margin: 4px 0 0;
+  font-size: clamp(14px, 1.7vw, 23px);
+  font-weight: 900;
+  line-height: 1.35;
+}
+
+/* 第三組三卡：滿版藍底背景＋三欄卡片 */
+.mp-t2-wrap {
+  width: 100%;
+  background: var(--blue-wash);
+  padding: clamp(26px, 4vw, 54px) 0;
+  margin: 12px 0;
+}
+
+.mp-t2-heading {
+  margin: 0 0 28px;
+  text-align: center;
+  font-size: clamp(17px, 2.2vw, 30px);
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.mp-t2-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.8vw, 26px);
+}
+
+.mp-t2-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: clamp(10px, 1.5vw, 22px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border: 2px solid transparent;
+  box-shadow: 0 10px 24px rgba(29, 78, 216, 0.06);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.mp-t2-card:hover {
+  border-color: var(--blue);
+  transform: translateY(-3px);
+}
+
+.mp-t2-img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  background-size: cover;
+  background-repeat: no-repeat;
+  margin-bottom: 16px;
+}
+
+.mp-t2-title {
+  margin: 0 0 6px;
+  font-size: clamp(12px, 1.4vw, 19px);
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.mp-t2-desc {
+  margin: 0 0 18px;
+  font-size: clamp(10px, 1vw, 13px);
+  color: var(--muted);
+  line-height: 1.55;
+  flex: 1;
+}
+
+.mp-t2-btn {
+  display: inline-block;
+  background: var(--blue);
+  color: #ffffff;
+  font-size: clamp(10px, 1vw, 13px);
+  font-weight: 700;
+  padding: 7px 18px;
+  border-radius: 999px;
+}
+
+/* 一左一右雙專題影片區 */
+.mp-alt-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 3vw, 44px);
+  align-items: center;
+  margin-bottom: clamp(24px, 3.5vw, 48px);
+}
+
+.mp-alt-row.is-right-video .mp-alt-media {
+  order: 2;
+}
+
+.mp-alt-row.is-right-video .mp-alt-copy {
+  order: 1;
+}
+
+.mp-alt-media {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: 0 12px 26px rgba(17, 24, 39, 0.08);
+}
+
+.mp-alt-eyebrow {
+  display: inline-block;
+  font-size: clamp(11px, 1.1vw, 14px);
+  font-weight: 800;
+  color: var(--blue);
+  margin-bottom: 6px;
+}
+
+.mp-alt-title {
+  margin: 0 0 12px;
+  font-size: clamp(18px, 2.8vw, 38px);
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.mp-alt-desc {
+  margin: 0;
+  font-size: clamp(12px, 1.25vw, 16px);
+  color: var(--muted);
+  border-left: 4px solid var(--blue);
+  padding-left: clamp(10px, 1.4vw, 18px);
+  line-height: 1.75;
+}
+
+.mp-bottom-bar {
+  width: 100%;
+  margin-top: 16px;
+  background: var(--blue-soft);
+  border-radius: var(--r-md);
+  padding: 16px clamp(16px, 2.2vw, 28px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.mp-bottom-left {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.mp-bottom-highlight {
+  font-size: clamp(15px, 1.5vw, 20px);
+  font-weight: 900;
+  color: var(--blue);
+}
+
+.mp-bottom-meta {
+  font-size: clamp(11px, 1vw, 13px);
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.mp-bottom-cta {
+  text-decoration: none;
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 8px 18px;
+  border-radius: 999px;
+}
+
+/* 滿版頁尾 */
+.mp-footer {
+  width: 100%;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  padding: clamp(20px, 2.5vw, 34px) 0;
+}
+
+.mp-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.mp-footer-brand strong {
+  display: block;
+  font-size: clamp(15px, 1.4vw, 18px);
+  font-weight: 900;
+}
+
+.mp-footer-brand span {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.mp-footer-contact p {
+  margin: 0;
+  font-size: clamp(12px, 1.05vw, 14px);
+  color: var(--ink);
+  line-height: 1.75;
+}
+
+/* 窄螢幕微調：維持多欄與左右並排，不強制單欄堆疊 */
+@media (max-width: 640px) {
+  .mp-brand-nav {
+    border-radius: 16px;
+  }
+}
