@@ -9,13 +9,34 @@
   <body>
     <div class="mp-site" id="top">
 
-  <!-- 1. Hero 主視覺區 -->
+  <!-- 1. Hero 主視覺區（藍色漸層底 + 中心 Logo + 影片） -->
   <section class="mp-wrap mp-hero-section">
     <div class="mp-hero-card">
       <div class="mp-hero-copy">
-        <span class="mp-hero-kicker">Center for Marine Affairs Studies</span>
-        <h1 class="mp-hero-title">海洋事務研究中心</h1>
-        <p class="mp-hero-desc">我們搬家了！誠摯歡迎您的蒞臨與指教</p>
+        <div class="mp-hero-brand-row">
+          <div class="mp-center-logo" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="52" height="52">
+              <defs>
+                <linearGradient id="cmasGlobe" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#93c5fd"/>
+                  <stop offset="55%" stop-color="#3b82f6"/>
+                  <stop offset="100%" stop-color="#1d4ed8"/>
+                </linearGradient>
+              </defs>
+              <circle cx="32" cy="32" r="30" fill="url(#cmasGlobe)" stroke="#dbeafe" stroke-width="2"/>
+              <path d="M16 20 C22 14, 34 15, 38 22 C41 27, 33 32, 26 30 C19 28, 13 24, 16 20 Z" fill="#e0f2fe" opacity="0.85"/>
+              <path d="M36 16 C44 16, 50 22, 48 28 C46 32, 40 31, 37 26 Z" fill="#bae6fd" opacity="0.75"/>
+              <path d="M4 38 Q18 32, 32 38 T60 38 L60 44 Q46 38, 32 44 T4 44 Z" fill="#ffffff"/>
+              <path d="M6 46 Q20 40, 34 46 T58 46 L58 51 Q44 45, 30 51 T6 51 Z" fill="#dbeafe"/>
+              <path d="M12 53 Q24 49, 36 53 T52 53 L52 56 Q38 52, 24 56 T12 56 Z" fill="#93c5fd"/>
+            </svg>
+          </div>
+          <div>
+            <span class="mp-hero-kicker">Center for Marine Affairs Studies</span>
+            <h1 class="mp-hero-title">海洋事務研究中心</h1>
+          </div>
+        </div>
+        <p class="mp-hero-desc">國立高雄科技大學・推動海洋政策、珊瑚礁保育、海域安全與海洋素養教育</p>
         <div class="mp-hero-actions">
           <a class="mp-btn-english" href="https://cfmar-nkust-edu-tw.translate.goog/?_x_tr_sl=zh-TW&_x_tr_tl=en&_x_tr_hl=zh-TW&_x_tr_pto=wapp" target="_blank" rel="noopener">
             English
@@ -60,16 +81,27 @@
         <i></i>
       </div>
       <ul class="mp-nav-items">
-        <li><a href="#sec-ord1">最新消息</a></li>
+        <li><a href="#sec-news-bar">最新消息</a></li>
         <li><a href="#sec-ord2">關於中心</a></li>
         <li><a href="#sec-ord3">研討會與活動</a></li>
         <li><a href="#sec-paired-left-right">下載專區</a></li>
         <li><a href="#sec-footer">聯絡我們</a></li>
       </ul>
     </nav>
+
+    <!-- 全藍色「最新消息」公告橫幅（仿原頁面樣式，無紅色） -->
+    <div class="mp-news-announcement" id="sec-news-bar">
+      <div class="mp-news-banner">
+        <span class="mp-news-badge">最新消息</span>
+        <span class="mp-news-banner-sub">NEWS &amp; ANNOUNCEMENTS</span>
+      </div>
+      <div class="mp-news-body">
+        <a class="mp-news-link" href="#sec-ord1">我們搬家了！誠摯歡迎您的蒞臨與指教</a>
+      </div>
+    </div>
   </section>
 
-  <!-- 順序 1：格式 1 橫式圖文卡，放標示 3 的三張照片（上方黑字跟著切換的照片變） -->
+  <!-- 順序 1：格式 1 橫式圖文卡，放標示 3 的三張照片 -->
   <section class="mp-wrap mp-sec" id="sec-ord1">
     <div class="mp-sec-head">
       <div>
@@ -118,7 +150,7 @@
     </div>
   </section>
 
-  <!-- 順序 2：格式 3 中央凸顯藍色主卡＋左右側邊卡，放標示 4 的四張照片（三格字各自不同＋上方黑字跟著變） -->
+  <!-- 順序 2：格式 3 中央凸顯藍色主卡＋左右側邊卡，放標示 4 的四張照片 -->
   <section class="mp-wrap mp-sec" id="sec-ord2">
     <div class="mp-sec-head">
       <div>

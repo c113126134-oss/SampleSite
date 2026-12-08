@@ -17,6 +17,7 @@ body {
   --surface: #f6f8fb;
   --blue: #2563eb;
   --blue-deep: #1d4ed8;
+  --blue-navy: #1e3a8a;
   --blue-soft: #eef4ff;
   --blue-wash: #e8f0fe;
   --ink: #111827;
@@ -40,7 +41,7 @@ body {
   box-sizing: border-box;
 }
 
-/* 滿版自適應容器：手機、平板、電腦皆貼齊視窗，不留白邊 */
+/* 滿版自適應容器 */
 .mp-wrap {
   width: 100%;
   max-width: none;
@@ -64,7 +65,7 @@ body {
   border: 0;
 }
 
-/* 1. Hero 主視覺區 */
+/* 1. Hero 主視覺區（藍色漸層＋中心 Logo＋影片） */
 .mp-hero-section {
   padding-top: clamp(14px, 2vw, 28px);
   padding-bottom: 12px;
@@ -72,34 +73,64 @@ body {
 
 .mp-hero-card {
   display: grid;
-  grid-template-columns: 0.9fr 1.25fr;
+  grid-template-columns: 0.95fr 1.2fr;
   align-items: center;
   gap: clamp(14px, 2.5vw, 36px);
-  background: var(--surface);
+  /* 改為較淺的清爽海洋藍漸層 */
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 55%, #93c5fd 100%);
+  color: #0f172a;
   border-radius: var(--r-lg);
   padding: clamp(16px, 2.8vw, 40px);
+  box-shadow: 0 14px 30px rgba(37, 99, 235, 0.14);
+}
+
+.mp-hero-brand-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.4vw, 18px);
+  margin-bottom: 12px;
+}
+
+.mp-center-logo {
+  flex-shrink: 0;
+  width: clamp(40px, 4.4vw, 58px);
+  height: clamp(40px, 4.4vw, 58px);
+  border-radius: 50%;
+  background: #ffffff;
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(30, 58, 138, 0.15);
+}
+
+.mp-center-logo svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .mp-hero-kicker {
   display: block;
   font-size: clamp(10px, 1vw, 13px);
   font-weight: 700;
-  color: var(--muted);
-  margin-bottom: 6px;
+  color: #1d4ed8;
+  margin-bottom: 4px;
+  letter-spacing: 0.03em;
 }
 
 .mp-hero-title {
-  margin: 0 0 12px;
-  font-size: clamp(22px, 3.4vw, 48px);
+  margin: 0;
+  font-size: clamp(20px, 3.1vw, 44px);
   font-weight: 900;
   line-height: 1.18;
-  color: var(--ink);
+  color: #0f172a;
 }
 
 .mp-hero-desc {
   margin: 0 0 20px;
   font-size: clamp(11px, 1.15vw, 15px);
-  color: var(--muted);
+  color: #1e3a8a;
   font-weight: 600;
 }
 
@@ -111,21 +142,26 @@ body {
 
 .mp-btn-english {
   text-decoration: none;
-  background: var(--blue-deep);
+  background: #1d4ed8;
   color: #ffffff;
   font-size: clamp(11px, 1vw, 13px);
-  font-weight: 700;
+  font-weight: 800;
   padding: 8px 20px;
   border-radius: 999px;
+  box-shadow: 0 6px 14px rgba(29, 78, 216, 0.22);
+}
+
+.mp-btn-english:hover {
+  background: #1e40af;
 }
 
 .mp-circle-dot {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  border: 1px solid #d1d5db;
+  border: 1px solid #93c5fd;
   background: #ffffff;
-  color: var(--blue);
+  color: #2563eb;
   font-size: 11px;
   cursor: pointer;
 }
@@ -133,7 +169,8 @@ body {
 .mp-hero-media {
   border-radius: var(--r-md);
   overflow: hidden;
-  box-shadow: 0 12px 26px rgba(17, 24, 39, 0.08);
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 12px 24px rgba(30, 58, 138, 0.16);
 }
 
 .mp-hero-subbar {
@@ -197,10 +234,10 @@ body {
   justify-content: space-between;
   gap: 16px;
   background: #ffffff;
-  border: 1px solid #eef0f4;
+  border: 1px solid #dbeafe;
   border-radius: 999px;
   padding: 12px clamp(16px, 2.2vw, 28px);
-  box-shadow: 0 8px 24px rgba(17, 24, 39, 0.04);
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.06);
   flex-wrap: wrap;
 }
 
@@ -237,12 +274,69 @@ body {
 
 .mp-nav-items a {
   text-decoration: none;
-  color: #4b5563;
+  color: #334155;
   font-size: clamp(11px, 1.1vw, 14px);
   font-weight: 700;
 }
 
 .mp-nav-items a:hover {
+  color: var(--blue);
+}
+
+/* 全藍色「最新消息」公告橫幅（仿原頁面樣式，不含紅色） */
+.mp-news-announcement {
+  margin-top: 18px;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  border: 1px solid #bfdbfe;
+  background: #ffffff;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.07);
+}
+
+.mp-news-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 100%);
+  color: #ffffff;
+  padding: 0 18px 0 0;
+}
+
+.mp-news-badge {
+  display: inline-block;
+  background: #0284c7;
+  color: #ffffff;
+  font-size: clamp(13px, 1.25vw, 16px);
+  font-weight: 800;
+  padding: 10px 26px 10px 22px;
+  clip-path: polygon(0 0, 100% 0, 88% 100%, 0% 100%);
+  letter-spacing: 0.04em;
+}
+
+.mp-news-banner-sub {
+  font-size: 11px;
+  font-weight: 700;
+  color: #dbeafe;
+  letter-spacing: 0.08em;
+}
+
+.mp-news-body {
+  padding: 13px 22px;
+  background: #f8fbff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mp-news-link {
+  text-decoration: none;
+  color: var(--ink);
+  font-size: clamp(13px, 1.2vw, 15px);
+  font-weight: 700;
+}
+
+.mp-news-link:hover {
   color: var(--blue);
 }
 
@@ -632,7 +726,7 @@ body {
   line-height: 1.75;
 }
 
-/* 窄螢幕微調：維持多欄與左右並排，不強制單欄堆疊 */
+/* 窄螢幕微調 */
 @media (max-width: 640px) {
   .mp-brand-nav {
     border-radius: 16px;
